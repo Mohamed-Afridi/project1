@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIMS - Mock Interview Management System</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Your original styles */
+        body.bg-light {
+            background-color: #f8f9fa !important;
+        }
+        
+        /* Enhanced card styles */
+        .interview-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid #4e73df;
+        }
+        .interview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* New dashboard styles */
+        .dashboard-card {
+            border-radius: 10px;
+            border-left: 4px solid;
+            transition: all 0.3s;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+        }
+        .card-primary {
+            border-left-color: #4e73df;
+        }
+        .card-success {
+            border-left-color: #1cc88a;
+        }
+        .card-warning {
+            border-left-color: #f6c23e;
+        }
+        .card-danger {
+            border-left-color: #e74a3b;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" >
+            <div class="container-fluid">
+                
+                <a class="navbar-brand" href="#">Mock interview</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" href="#"><i class="fas fa-home"></i> Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#interviewers"><i class="fas fa-users"></i> Interviewers</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#About"><i class="fas fa-address-card"></i> About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#Go down"><i class="fas fa-chevron-down"></i>Go down</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    
+
+    <!-- Hero Banner Section -->
+<section class="banner bg-primary text-white py-5 mt-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="display-4 fw-bold mb-3">Ace Your Tech Interviews</h1>
+                <p class="lead mb-4">Practice with industry experts from top IT companies</p>
+                <div class="d-flex gap-3">
+                    <a href="#interviewers" class="btn btn-light btn-lg px-4">Book Now</a>
+                    <button type="button" 
+                            class="btn btn-outline-light btn-lg px-4" 
+                            data-bs-toggle="modal" 
+                            data-bs-target="#learnMoreModal">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                     alt="Mock Interview" 
+                     class="img-fluid rounded shadow" 
+                     style="max-height: 300px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Learn More Modal (hidden by default) -->
+<div class="modal fade" id="learnMoreModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Why Mock Interviews?</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex align-items-start">
+                        <i class="fas fa-check-circle text-success me-2 mt-1"></i>
+                        <div>
+                            <strong>Real-time feedback</strong> from IT professionals
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex align-items-start">
+                        <i class="fas fa-check-circle text-success me-2 mt-1"></i>
+                        <div>
+                            <strong>Common interview questions</strong> for your target role
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex align-items-start">
+                        <i class="fas fa-check-circle text-success me-2 mt-1"></i>
+                        <div>
+                            <strong>Technical & HR rounds</strong> simulation
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex align-items-start">
+                        <i class="fas fa-check-circle text-success me-2 mt-1"></i>
+                        <div>
+                            <strong>Resume suggestions</strong> to improve your profile
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Got It!</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .banner {
+        background: linear-gradient(135deg, #0d6efd 0%, #084298 100%);
+        margin-bottom: 40px;
+    }
+    .banner img {
+        border: 3px solid rgba(255,255,255,0.2);
+    }
+    .modal-body .list-group-item {
+        border-left: none;
+        border-right: none;
+    }
+</style>
+
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="container py-4">
+        <div class="text-center mb-4">
+            <h2 class="text-primary"><i class="fas fa-tachometer-alt"></i> DASHBOARD OVERVIEW</h2>
+        </div>
+        
+        <div class="row mb-4">
+            <!-- Total Interviews -->
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card card-primary h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Total Interviews</h5>
+                        <div class="stat-number text-primary">24</div>
+                        <p><i class="fas fa-calendar fa-2x text-muted"></i></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Completed -->
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card card-success h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Completed</h5>
+                        <div class="stat-number text-success">18</div>
+                        <p><i class="fas fa-check-circle fa-2x text-muted"></i></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scheduled -->
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card card-warning h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Scheduled</h5>
+                        <div class="stat-number text-warning">4</div>
+                        <p><i class="fas fa-clock fa-2x text-muted"></i></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cancelled -->
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card card-danger h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Cancelled</h5>
+                        <div class="stat-number text-danger">2</div>
+                        <p><i class="fas fa-times-circle fa-2x text-muted"></i></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary"><i class="fas fa-chart-line"></i> Recent Activity</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                New interview booked
+                                <span class="badge bg-primary rounded-pill">Today</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Interview completed
+                                <span class="badge bg-primary rounded-pill">Yesterday</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary"><i class="fas fa-bell"></i> Notifications</h5>
+                        <div class="alert alert-warning">
+                            <strong>Reminder:</strong> 3 interviews scheduled for tomorrow
+                        </div>
+                        <div class="alert alert-info">
+                            <strong>New:</strong> 2 interviewers joined this week
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Your Original Interviewer Section -->
+    <section id="interviewers" class="container py-4">
+        <div class="text-center mb-4">
+            <h2 class="text-primary">📅 MOCK INTERVIEW MANAGEMENT SYSTEM</h2>
+            <p class="fw-bold">Book your practice interview with IT professionals</p>
+        </div>
+        
+        <div class="row">
+            <!-- Your original interviewer cards (6 slots) -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100 interview-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Bala Mukundh</h5>
+                        <p class="text-muted">Time: OCT 10, 10AM TO 2PM</p>
+                        <p class="text-muted">Technical: Python, Java, Bootstrap</p>
+                        <button class="btn btn-success w-100">Book slot</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slot 2 -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100 interview-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Jhon</h5>
+                        <p class="text-muted">Time: OCT 11, 10AM to 3PM</p>
+                        <p class="text-muted">Technical: Data Analytics</p>
+                        <button class="btn btn-success w-100">Book slot</button>
+                    </div>
+                </div>
+            </div>
+            <!-- slot 3 -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100 interview-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Afra</h5>
+                        <p class="text-muted">Time: OCT 13, 2AM to 4PM</p>
+                        <p class="text-muted">Technical:A+,CCNA,Networking</p>
+                        <button class="btn btn-success w-100">Book slot</button>
+                    </div>
+                </div>
+            </div>
+            <!-- slot 4 -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100 interview-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Maddy</h5>
+                        <p class="text-muted">Time: OCT 15, 9AM to 12AM</p>
+                        <p class="text-muted">Technical: Data Analytics</p>
+                        <button class="btn btn-success w-100">Book slot</button>
+                    </div>
+                </div>
+            </div>
+            <!-- slot 5 -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100 interview-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Sriram</h5>
+                        <p class="text-muted">Time: OCT 20, 10AM to 3PM</p>
+                        <p class="text-muted">Technical: AI,Digital marketing</p>
+                        <button class="btn btn-success w-100">Book slot</button>
+                    </div>
+                </div>
+            </div>
+            <!-- slot 6 -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100 interview-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Mohamed Afridi</h5>
+                        <p class="text-muted">Time: OCT 28, 10AM to 3PM</p>
+                        <p class="text-muted">Technical: Bootstrap,Java,MySQL</p>
+                        <button class="btn btn-success w-100">Book slot</button>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <!-- ... -->
+        </div>
+    </section>
+
+   <section id="About"  class="container py-5 card dashboard-card">
+  <div class="text-center mb-5 ">
+    <h2 class="fw-bold">About Us</h2>
+    <p class="lead">Helping students and professionals ace their interviews with confidence.</p>
+  </div>
+  
+  <div class="row align-items-center">
+    <div class="col-md-6">
+      <h4>Our Mission</h4>
+      <p>To build confidence and skills through realistic interview simulations.</p>
+
+      <h4>Our Vision</h4>
+      <p>To make every candidate interview-ready before stepping into the real job market.</p>
+
+      <h4>Why Choose Us</h4>
+      <ul>
+        <li>Real industry professionals as interviewers</li>
+        <li>Personalized feedback & improvement tips</li>
+        <li>Multiple mock sessions for practice</li>
+        <li>Accessible anywhere, anytime</li>
+      </ul>
+    </div>
+    
+    <div class="col-md-6 text-center">
+      <img src="about us.png" alt="Mock Interview" class="img-fluid rounded shadow">
+    </div>
+  </div>
+</section>
+
+  <footer id="Go down" class="container py-5">
+    <div class="text-center mb-5">
+      <h1>Thank you</h1>
+
+    </div>
+
+  </footer>
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
